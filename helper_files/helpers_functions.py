@@ -28,7 +28,9 @@ def create_empty_df(table_name, status_save):
     return df
 
 def check_month_in_geral():
-    df = pd.read_csv("data/geral_2024.csv")
+    current_date = datetime.now()
+    geral_filename = f"data/geral_{current_date.year}.csv"
+    df = pd.read_csv(geral_filename)
     if df[f"Rodada {st.session_state.current_month}"].isnull().all():
         status_save = True
     else:
@@ -129,5 +131,5 @@ def update_table_geral(month):
     df["Total"] = df[cols_rodadas].sum()
     df["Total com corte"] = df.apply(apply_total_com_corte, axis=1)
     st.success("Saved!")
-    df.to_csv("data/geral_2024.csv", index=False)
+    df.to_csv(geral_filename, index=False)
 

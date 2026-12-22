@@ -75,7 +75,7 @@ cols = st.columns(5)
 # Add player
 with cols[0]:
     with st.container(border=True):
-        df_geral = pd.read_csv("data/geral_2027.csv").sort_values("Players", ascending=True)
+        df_geral = pd.read_csv(f"data/geral_{current_date.year}.csv").sort_values("Players", ascending=True)
         lista_jogadores = [player for player in df_geral.Players.values if player not in df.Players.values]
         
         defaulted_player = st.selectbox("Adicionar um jogador já existente", 
