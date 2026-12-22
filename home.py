@@ -12,9 +12,10 @@ st.title(f"Classificação Geral com os cortes")
 create_sidebar()
 
 current_date= datetime.now()
+geral_filename = f"data/geral_{current_date.year}.csv"
 
 
-df = pd.read_csv("data/geral_2024.csv").sort_values("Total com corte", ascending=False).reset_index(drop=True)
+df = pd.read_csv(geral_filename).sort_values("Total com corte", ascending=False).reset_index(drop=True)
 cols_rodadas = [c for c in df.columns if c.startswith("Rodada")]
 
 # Function to highlight the first 3 rows (champions)
@@ -30,7 +31,7 @@ def recalculate_geral(df):
     df["Total"] = df[cols_rodadas].sum(axis=1)
     df["Total com corte"] = df.apply(sum_desconsidering_lowest_cells, axis=1)
     df = df.sort_values("Total com corte", ascending=False).reset_index(drop=True)
-    df.to_csv("data/geral_2024.csv", index=False)
+    df.to_csv(geral_filename, index=False)
 
 # Apply formatting to specified columns
 format_cols = cols_rodadas + ["Total", "Total com corte"]
@@ -71,7 +72,7 @@ with st.expander("Os totais e totais com corte estão errados?"):
 st.divider()
 
 def read_df():
-    df = pd.read_csv("data/geral_2024.csv").sort_values("Total com corte", ascending=False).reset_index(drop=True)
+    df = pd.read_csv(geral_filename).sort_values("Total com corte", ascending=False).reset_index(drop=True)
     df["Classificação"] = df.index + 1
     return df
 
@@ -166,4 +167,4 @@ if 1:
     )
     fig.update_yaxes(showgrid=False)
 
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width='content')
