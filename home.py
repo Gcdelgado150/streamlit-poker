@@ -33,7 +33,8 @@ def recalculate_geral(df):
     df.to_csv("data/geral_2024.csv", index=False)
 
 # Apply formatting to specified columns
-df[cols_rodadas + ["Total", "Total com corte"]] = df[cols_rodadas + ["Total", "Total com corte"]].applymap('{:,.2f}'.format)
+format_cols = cols_rodadas + ["Total", "Total com corte"]
+df[format_cols] = df[format_cols].apply(lambda column: column.map('{:,.2f}'.format))
 
 # Function to highlight the first 3 rows (champions)
 def highlight_lowest_cells(s):
@@ -123,7 +124,7 @@ if 1:
                                  'yanchor': 'top'})
     fig.update_yaxes(range=[0, max_value], dtick=20)
         
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width='content')
 
 st.divider()
 # Top 10 scorers
